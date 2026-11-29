@@ -1,5 +1,7 @@
 using OpsPilot.Application;
+using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Infrastructure;
+using OpsPilot.Infrastructure.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddScoped<IInvestigationRepository, InvestigationRepository>();
 
 var app = builder.Build();
 

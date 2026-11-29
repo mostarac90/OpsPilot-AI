@@ -5,4 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="..\OpsPilot.Domain\OpsPilot.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Common\Behaviours\" />
+  </ItemGroup>
 </Project>
