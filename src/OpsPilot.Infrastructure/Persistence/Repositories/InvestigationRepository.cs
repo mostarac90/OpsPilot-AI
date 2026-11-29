@@ -13,4 +13,16 @@ public class InvestigationRepository(OpsPilotDbContext context) : IInvestigation
             .OrderByDescending(i => i.StartedAt)
             .ToListAsync(cancellationToken);
     }
+
+    public Task<Investigation?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        if(id == Guid.Empty)
+        {
+            throw new ArgumentException("Id cannot be empty.", nameof(id));
+        }
+
+        return context.Investigations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
+    }
 }
