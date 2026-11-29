@@ -6,7 +6,7 @@ using OpsPilot.Infrastructure.Persistence;
 
 namespace OpsPilot.Infrastructure;
 
-public static class DependencyInjection
+public static class InstallInfrastructureDependencies
 {
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
