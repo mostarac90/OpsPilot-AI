@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Infrastructure.Persistence;
+using OpsPilot.Infrastructure.Persistence.Repositories;
 
 namespace OpsPilot.Infrastructure;
 
@@ -28,6 +29,7 @@ public static class InstallInfrastructureDependencies
         });
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<OpsPilotDbContext>());
+        services.AddScoped<IIncidentRepository, IncidentRepository>();
 
         return services;
     }

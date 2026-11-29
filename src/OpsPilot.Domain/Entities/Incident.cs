@@ -11,22 +11,16 @@ public class Incident : Entity
     }
 
     public Incident(
-        Guid applicationId,
         string title,
         string description,
         IncidentSeverity severity)
     {
-        if (applicationId == Guid.Empty)
-        {
-            throw new DomainException("applicationId must not be empty.");
-        }
 
         if (string.IsNullOrWhiteSpace(title))
         {
             throw new DomainException("title must not be empty.");
         }
 
-        ApplicationId = applicationId;
         Title = title.Trim();
         Description = description?.Trim() ?? string.Empty;
         Severity = severity;
@@ -37,6 +31,10 @@ public class Incident : Entity
     private readonly List<Investigation> _investigations = [];
 
     public Guid ApplicationId { get; private set; }
+
+    public List<string> ResourceIds { get; private set; } = new List<string>(); 
+
+    public string? ExternalId { get; private set; }
 
     public string Title { get; private set; } = string.Empty;
 
@@ -78,7 +76,6 @@ public class Incident : Entity
         Status = IncidentStatus.Investigating;
     }
 
-    /// <summary>Investigating -> AwaitingApproval. Requires a completed investigation (the agent has proposed a fix).</summary>
     public void RequestApproval()
     {
         EnsureStatus(IncidentStatus.Investigating);
@@ -91,7 +88,6 @@ public class Incident : Entity
         Status = IncidentStatus.AwaitingApproval;
     }
 
-    /// <summary>AwaitingApproval -> Mitigated. Human only: someone approved and the fix was applied.</summary>
     public void MarkMitigated(string approvedBy)
     {
         EnsureStatus(IncidentStatus.AwaitingApproval);
@@ -99,7 +95,6 @@ public class Incident : Entity
         Status = IncidentStatus.Mitigated;
     }
 
-    /// <summary>Mitigated -> Verified. Human only: someone confirmed the fix actually worked.</summary>
     public void MarkVerified(string verifiedBy)
     {
         EnsureStatus(IncidentStatus.Mitigated);
@@ -107,7 +102,6 @@ public class Incident : Entity
         Status = IncidentStatus.Verified;
     }
 
-    /// <summary>Verified -> Resolved.</summary>
     public void Resolve()
     {
         EnsureStatus(IncidentStatus.Verified);
@@ -115,7 +109,6 @@ public class Incident : Entity
         ResolvedAt = DateTimeOffset.UtcNow;
     }
 
-    /// <summary>Resolved -> Closed. Human only. Terminal state.</summary>
     public void Close(string closedBy)
     {
         EnsureStatus(IncidentStatus.Resolved);

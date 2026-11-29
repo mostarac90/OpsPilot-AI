@@ -1,6 +1,7 @@
 using OpsPilot.Application;
 using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Infrastructure;
+using OpsPilot.Infrastructure.Persistence;
 using OpsPilot.Infrastructure.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,10 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<IInvestigationRepository, InvestigationRepository>();
+builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
+
+builder.Services.AddScoped<IUnitOfWork>(sp =>
+    sp.GetRequiredService<OpsPilotDbContext>());
 
 var app = builder.Build();
 
