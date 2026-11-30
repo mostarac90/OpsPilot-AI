@@ -6,6 +6,14 @@ namespace OpsPilot.Infrastructure.Persistence.Repositories;
 
 public class IncidentRepository(OpsPilotDbContext context) : IIncidentRepository
 {
+    public async Task<IReadOnlyList<Incident>> GetAllAsync(CancellationToken cancellationToken)
+    {
+        return await context.Incidents
+            .AsNoTracking()
+            .OrderByDescending(i => i.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public Task<Incident?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         return context.Incidents
