@@ -17,6 +17,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IInvestigationRepository, InvestigationRepository>();
 builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
 
+builder.Services.AddSingleton(TimeProvider.System);
+
 builder.Services.AddScoped<IUnitOfWork>(sp =>
     sp.GetRequiredService<OpsPilotDbContext>());
 

@@ -8,7 +8,8 @@ namespace OpsPilot.Application.Investigations.Commands;
 
 public sealed class CreateInvestigationCommandHandler(
     IIncidentRepository incidents,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    TimeProvider timeProvider)
     : IRequestHandler<CreateInvestigationCommand, InvestigationDto>
 {
     public async Task<InvestigationDto> Handle(
@@ -18,7 +19,7 @@ public sealed class CreateInvestigationCommandHandler(
         var incident = await incidents.GetByIdAsync(request.IncidentId, cancellationToken)
             ?? throw new NotFoundException(nameof(Incident), request.IncidentId);
 
-        var investigation = incident.StartInvestigation();
+        var investigation = incident.StartInvestigation(timeProvider.GetUtcNow().UtcDateTime);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

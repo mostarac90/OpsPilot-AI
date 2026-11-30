@@ -10,7 +10,7 @@ public class Investigation : Entity
     {
     }
 
-    public Investigation(Guid incidentId)
+    public Investigation(Guid incidentId, DateTime startedAt)
     {
         if (incidentId == Guid.Empty)
         {
@@ -18,6 +18,7 @@ public class Investigation : Entity
         }
 
         IncidentId = incidentId;
+        StartedAt = startedAt;
         Status = InvestigationStatus.Pending;
     }
 
@@ -28,7 +29,7 @@ public class Investigation : Entity
 
     public string FailureReason { get; private set; } = string.Empty;
 
-    public DateTime StartedAt { get; private set; } = DateTime.UtcNow;
+    public DateTime StartedAt { get; private set; }
 
     public DateTime? CompletedAt { get; private set; }
 
@@ -36,15 +37,15 @@ public class Investigation : Entity
 
 
     // Start investigation transitions the status from Pending to InProgress.
-    public void StartInvestigation()
+    public void StartInvestigation(DateTime startedAt)
     {
         EnsureStatus(InvestigationStatus.Pending);
-        StartedAt = DateTime.UtcNow;
+        StartedAt = startedAt;
         Status = InvestigationStatus.InProgress;
     }
 
     // Complete investigation transitions the status from InProgress to Completed.
-    public void CompleteInvestigation(string summary)
+    public void CompleteInvestigation(string summary, DateTime completedAt)
     {
 
         //Check that summary is not null or empty
@@ -55,15 +56,15 @@ public class Investigation : Entity
 
         EnsureStatus(InvestigationStatus.InProgress);
         Status = InvestigationStatus.Completed;
-        InvestigationSummary = summary; 
-        CompletedAt = DateTime.UtcNow;
+        InvestigationSummary = summary;
+        CompletedAt = completedAt;
     }
 
-    public void FailInvestigation(string failureReason)
+    public void FailInvestigation(string failureReason, DateTime failedAt)
     {
         EnsureStatus(InvestigationStatus.InProgress);
         FailureReason = failureReason;
-        CompletedAt = DateTime.UtcNow;
+        CompletedAt = failedAt;
 
         Status = InvestigationStatus.Failed;
     }

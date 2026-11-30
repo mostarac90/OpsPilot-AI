@@ -13,7 +13,8 @@ public class Incident : Entity
     public Incident(
         string title,
         string description,
-        IncidentSeverity severity)
+        IncidentSeverity severity,
+        DateTimeOffset createdAt)
     {
 
         if (string.IsNullOrWhiteSpace(title))
@@ -25,7 +26,7 @@ public class Incident : Entity
         Description = description?.Trim() ?? string.Empty;
         Severity = severity;
         Status = IncidentStatus.Open;
-        CreatedAt = DateTimeOffset.UtcNow;
+        CreatedAt = createdAt;
     }
 
     private readonly List<Investigation> _investigations = [];
@@ -51,9 +52,9 @@ public class Incident : Entity
     /// <summary>The investigations run for this incident (one incident can have many).</summary>
     public IReadOnlyCollection<Investigation> Investigations => _investigations.AsReadOnly();
 
-    public Investigation StartInvestigation()
+    public Investigation StartInvestigation(DateTime startedAt)
     {
-        var investigation = new Investigation(Id);
+        var investigation = new Investigation(Id, startedAt);
         _investigations.Add(investigation);
         return investigation;
     }
@@ -102,11 +103,11 @@ public class Incident : Entity
         Status = IncidentStatus.Verified;
     }
 
-    public void Resolve()
+    public void Resolve(DateTimeOffset resolvedAt)
     {
         EnsureStatus(IncidentStatus.Verified);
         Status = IncidentStatus.Resolved;
-        ResolvedAt = DateTimeOffset.UtcNow;
+        ResolvedAt = resolvedAt;
     }
 
     public void Close(string closedBy)

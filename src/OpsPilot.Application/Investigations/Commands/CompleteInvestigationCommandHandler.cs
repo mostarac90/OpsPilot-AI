@@ -8,7 +8,8 @@ namespace OpsPilot.Application.Investigations.Commands;
 
 public sealed class CompleteInvestigationCommandHandler(
     IInvestigationRepository investigations,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    TimeProvider timeProvider)
     : IRequestHandler<CompleteInvestigationCommand, InvestigationDto>
 {
     public async Task<InvestigationDto> Handle(
@@ -18,7 +19,7 @@ public sealed class CompleteInvestigationCommandHandler(
         var investigation = await investigations.GetByIdAsync(request.InvestigationId, cancellationToken)
             ?? throw new NotFoundException(nameof(Investigation), request.InvestigationId);
 
-        investigation.CompleteInvestigation(request.Summary);
+        investigation.CompleteInvestigation(request.Summary, timeProvider.GetUtcNow().UtcDateTime);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
