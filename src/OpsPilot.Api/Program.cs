@@ -16,6 +16,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<IInvestigationRepository, InvestigationRepository>();
 builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
+builder.Services.AddScoped<IOutboxMessageRepository, OutboxMessageRepository>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 

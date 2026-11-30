@@ -18,5 +18,4 @@ public class OpsPilotDbContext(DbContextOptions<OpsPilotDbContext> options)
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(OpsPilotDbContext).Assembly);
     }
 
-    // IUnitOfWork.SaveChangesAsync is satisfied by DbContext.SaveChangesAsync.
 }
