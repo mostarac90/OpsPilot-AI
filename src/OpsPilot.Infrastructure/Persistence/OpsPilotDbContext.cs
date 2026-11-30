@@ -11,6 +11,8 @@ public class OpsPilotDbContext(DbContextOptions<OpsPilotDbContext> options)
 
     public DbSet<Investigation> Investigations => Set<Investigation>();
 
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(OpsPilotDbContext).Assembly);
