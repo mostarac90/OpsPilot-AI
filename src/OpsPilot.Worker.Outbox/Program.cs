@@ -1,3 +1,4 @@
+using Azure.Monitor.OpenTelemetry.Exporter;
 using Azure.Messaging.ServiceBus;
 using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Infrastructure.Messaging;
@@ -8,6 +9,16 @@ using OpsPilot.Infrastructure;
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddSingleton(TimeProvider.System);
+
+builder.Services
+   .AddOpenTelemetry()
+   .UseAzureMonitorExporter(options =>
+    {
+        options.ConnectionString =
+            builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
+    });
 
 builder.Services.AddScoped<IOutboxMessageRepository,
     OutboxMessageRepository>();

@@ -2,7 +2,8 @@
 
 public sealed class OutboxWorker(IServiceScopeFactory scopeFactory, 
                                  IMessagePublisher serviceBusPublisher,
-                                 TimeProvider timeProvider) : BackgroundService
+                                 TimeProvider timeProvider,
+                                 ILogger<OutboxWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(
         CancellationToken stoppingToken)
@@ -17,10 +18,14 @@ public sealed class OutboxWorker(IServiceScopeFactory scopeFactory,
                 var unitOfWork = scope.ServiceProvider
                         .GetRequiredService<IUnitOfWork>();
 
-
                 // Get all messages where ProcessedAt is null
                 var unprocessedMessages = await repository.GetUnprocessedMessages(
                     stoppingToken);
+
+                // log how many messages are unprocessed 
+                logger.LogInformation(
+                    "Found {Count} unprocessed messages in the outbox.",
+                    unprocessedMessages.Count);
 
                 foreach (var message in unprocessedMessages)
                 {
@@ -33,6 +38,11 @@ public sealed class OutboxWorker(IServiceScopeFactory scopeFactory,
                     message.MarkAsProcessed(timeProvider.GetUtcNow());
 
                     await unitOfWork.SaveChangesAsync(stoppingToken);
+
+                    logger.LogInformation(
+                        "Message with ID {Id} has been processed and marked as processed.",
+                        message.Id);
+
                 }
             }
 
