@@ -7,7 +7,8 @@
     <Project Path="src/OpsPilot.Domain/OpsPilot.Domain.csproj" />
     <Project Path="src/OpsPilot.Infrastructure/OpsPilot.Infrastructure.csproj" />
     <Project Path="src/OpsPilot.Orchestration/OpsPilot.Orchestration.csproj" />
-    <Project Path="src/OpsPilot.Worker/OpsPilot.Worker.csproj" />
+    <Project Path="src/OpsPilot.Worker.Outbox/OpsPilot.Worker.Outbox.csproj" />
+    <Project Path="src/OpsPilot.Worker.Investigations/OpsPilot.Worker.Investigations.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/OpsPilot.AgentEvaluationTests/OpsPilot.AgentEvaluationTests.csproj" />

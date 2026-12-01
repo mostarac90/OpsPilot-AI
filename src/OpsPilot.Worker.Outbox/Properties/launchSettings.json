@@ -1,7 +1,7 @@
 ﻿{
   "$schema": "https://json.schemastore.org/launchsettings.json",
   "profiles": {
-    "OpsPilot.Worker": {
+    "OpsPilot.Worker.Outbox": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "environmentVariables": {

@@ -1,4 +1,4 @@
-namespace OpsPilot.Worker;
+namespace OpsPilot.Worker.Outbox;
 
 public class Worker(ILogger<Worker> logger) : BackgroundService
 {

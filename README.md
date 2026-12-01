@@ -28,7 +28,8 @@ Clean Architecture with DDD, CQRS, the repository pattern, a transactional outbo
 | `OpsPilot.Application` | Commands, queries, handlers, interfaces |
 | `OpsPilot.Infrastructure` | EF Core, repositories, migrations |
 | `OpsPilot.Api` | HTTP API |
-| `OpsPilot.Worker` | Background processing |
+| `OpsPilot.Worker.Outbox` | Background processing (outbox) |
+| `OpsPilot.Worker.Investigations` | Background processing (investigations) |
 
 ## Running locally
 

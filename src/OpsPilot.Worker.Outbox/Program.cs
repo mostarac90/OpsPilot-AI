@@ -1,4 +1,4 @@
-using OpsPilot.Worker;
+using OpsPilot.Worker.Outbox;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();

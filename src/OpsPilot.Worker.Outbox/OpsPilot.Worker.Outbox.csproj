@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
-    <UserSecretsId>dotnet-OpsPilot.Worker-904ecad1-2244-4920-bc3d-7bb8b54dba75</UserSecretsId>
+    <UserSecretsId>dotnet-OpsPilot.Worker.Outbox-904ecad1-2244-4920-bc3d-7bb8b54dba75</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
