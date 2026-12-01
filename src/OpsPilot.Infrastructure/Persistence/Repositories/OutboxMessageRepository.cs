@@ -10,4 +10,11 @@ public class OutboxMessageRepository(OpsPilotDbContext context) : IOutboxMessage
     {
         await context.OutboxMessages.AddAsync(message, cancellationToken);
     }
+
+    public async Task<List<OutboxMessage>> GetUnprocessedMessages(CancellationToken cancellationToken)
+    {
+        return await context.OutboxMessages
+            .Where(m => m.ProcessedAt == null)
+            .ToListAsync(cancellationToken);
+    }
 }
