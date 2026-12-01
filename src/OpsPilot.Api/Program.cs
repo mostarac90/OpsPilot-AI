@@ -4,6 +4,7 @@ using OpsPilot.Application;
 using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Application.Incidents.Commands;
 using OpsPilot.Application.Incidents.DTOs;
+using OpsPilot.Application.Incidents.Queries;
 using OpsPilot.Infrastructure;
 using OpsPilot.Infrastructure.Persistence;
 using OpsPilot.Infrastructure.Persistence.Repositories;
@@ -42,6 +43,14 @@ app.MapPost("/api/incidents", async (
 
     var result = await mediator.Send(command, cancellationToken);
 
+    return Results.Ok(result);
+});
+
+app.MapGet("/api/incidents", async (
+    IMediator mediator,
+    CancellationToken cancellationToken) =>
+{
+    var result = await mediator.Send(new GetAllIncidentsQuery(), cancellationToken);
     return Results.Ok(result);
 });
 
