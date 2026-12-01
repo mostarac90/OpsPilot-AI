@@ -9,3 +9,8 @@ public sealed record IncidentDto(
     IncidentSeverity Severity,
     IncidentStatus Status,
     DateTimeOffset CreatedAt);
+
+public sealed record CreateIncidentDto(
+    string Title,
+    string Description,
+    IncidentSeverity Severity);

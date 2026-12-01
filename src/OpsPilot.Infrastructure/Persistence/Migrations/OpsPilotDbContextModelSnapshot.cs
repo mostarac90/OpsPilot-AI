@@ -96,6 +96,31 @@ namespace OpsPilot.Infrastructure.Persistence.Migrations
                     b.ToTable("Investigations");
                 });
 
+            modelBuilder.Entity("OpsPilot.Domain.Entities.OutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("ProcessedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OutboxMessages");
+                });
+
             modelBuilder.Entity("OpsPilot.Domain.Entities.Investigation", b =>
                 {
                     b.HasOne("OpsPilot.Domain.Entities.Incident", null)
