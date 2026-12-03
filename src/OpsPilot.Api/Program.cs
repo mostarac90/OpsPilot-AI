@@ -1,11 +1,7 @@
 using Azure.Monitor.OpenTelemetry.AspNetCore;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
+using OpsPilot.Api.Endpoints;
 using OpsPilot.Application;
 using OpsPilot.Application.Common.Interfaces;
-using OpsPilot.Application.Incidents.Commands;
-using OpsPilot.Application.Incidents.DTOs;
-using OpsPilot.Application.Incidents.Queries;
 using OpsPilot.Infrastructure;
 using OpsPilot.Infrastructure.Persistence;
 using OpsPilot.Infrastructure.Persistence.Repositories;
@@ -34,28 +30,7 @@ builder.Services.AddScoped<IUnitOfWork>(sp =>
 var app = builder.Build();
 
 
-app.MapPost("/api/incidents", async (
-    [FromBody] CreateIncidentDto incident,
-    IMediator mediator,
-    CancellationToken cancellationToken) =>
-{
-    var command = new CreateIncidentCommand(
-        incident.Title,
-        incident.Description,
-        incident.Severity);
-
-    var result = await mediator.Send(command, cancellationToken);
-
-    return Results.Ok(result);
-});
-
-app.MapGet("/api/incidents", async (
-    IMediator mediator,
-    CancellationToken cancellationToken) =>
-{
-    var result = await mediator.Send(new GetAllIncidentsQuery(), cancellationToken);
-    return Results.Ok(result);
-});
+app.MapIncidentEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
