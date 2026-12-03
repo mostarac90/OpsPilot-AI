@@ -7,6 +7,3 @@ public sealed record InvestigationDto(
     Guid IncidentId,
     InvestigationStatus Status,
     DateTime StartedAt);
-
-public sealed record CreateInvestigationDto(
-    Guid IncidentId);
