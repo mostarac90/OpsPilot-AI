@@ -69,6 +69,19 @@ public class Investigation : Entity
         Status = InvestigationStatus.Failed;
     }
 
+    // Cancel investigation transitions the status from Pending or InProgress to Cancelled.
+    public void CancelInvestigation(DateTime cancelledAt)
+    {
+        if (Status is not (InvestigationStatus.Pending or InvestigationStatus.InProgress))
+        {
+            throw new DomainException(
+                $"Cannot cancel an investigation with status {Status}.");
+        }
+
+        Status = InvestigationStatus.Cancelled;
+        CompletedAt = cancelledAt;
+    }
+
     // Ensures that the Investigation is in the expected status before allowing a transition to a new status.
     private void EnsureStatus(InvestigationStatus expected)
     {
