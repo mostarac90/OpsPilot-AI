@@ -1,11 +1,13 @@
 using Azure.Messaging.ServiceBus;
 using MediatR;
+using OpsPilot.Application.Common.Interfaces;
 using OpsPilot.Application.Investigations.Commands;
 using OpsPilot.Domain.Events;
 
 public sealed class InvestigationWorker(
     ServiceBusProcessor processor,
     IServiceScopeFactory scopeFactory,
+    IProcessedMessageRepository processedMessageRepository,
     ILogger<InvestigationWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -37,16 +39,32 @@ public sealed class InvestigationWorker(
 
         var incidentId = incidentEvent!.IncidentId;
 
-        logger.LogInformation(
-            "Received incident {IncidentId}", incidentId);
+        //Check if the message has already been processed
+        var processedMessage = await processedMessageRepository.GetByMessageIdAsync(
+            args.Message.MessageId,
+            args.CancellationToken);
 
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+        if (processedMessage != null)
+        {
+            logger.LogInformation(
+                "Message {MessageId} has already been processed.",
+                args.Message.MessageId);
 
-        await mediator.Send(new CreateInvestigationCommand(incidentId));
+            await args.CompleteMessageAsync(args.Message, args.CancellationToken);
+            return;
+        }
+        else
+        {
+            //Execute logic and mark the message as processed
 
-        // Complete the message. This will remove it from the queue.
-        await args.CompleteMessageAsync(args.Message, args.CancellationToken);
+            await using var scope = scopeFactory.CreateAsyncScope();
+            var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+
+            await mediator.Send(new CreateInvestigationCommand(incidentId));
+
+            // Complete the message. This will remove it from the queue.
+            await args.CompleteMessageAsync(args.Message, args.CancellationToken);
+        }
     }
 
     private Task HandleErrorAsync(ProcessErrorEventArgs args)
